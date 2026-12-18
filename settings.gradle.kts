@@ -49,11 +49,20 @@ pluginManagement {
 }
 
 plugins {
-    id("app.morphe.patches") version "1.3.4"
+    id("app.morphe.patches") version "2.0.0"
 }
 
 // Offline developer verification only: substitute locally built patcher sources when requested.
 System.getenv("MORPHE_LOCAL_PATCHER_DIR")?.takeIf { it.isNotBlank() }?.let { includeBuild(it) }
+// Local candidate verification can compose the same official tagged library, without a registry write.
+System.getenv("MORPHE_LOCAL_PATCHES_LIBRARY_DIR")?.takeIf { it.isNotBlank() }?.let {
+    includeBuild(it) {
+        dependencySubstitution {
+            substitute(module("app.morphe:morphe-patches-library")).using(project(":patch-library"))
+            substitute(module("app.morphe:morphe-extensions-library")).using(project(":extension-library"))
+        }
+    }
+}
 
 settings {
     extensions {

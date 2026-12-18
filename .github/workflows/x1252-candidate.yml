@@ -1,0 +1,37 @@
+name: X 12.52 candidate artifact (not device acceptance)
+
+on:
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - 'patches/build.gradle.kts'
+      - 'patches/src/x1252/**'
+      - 'extensions/x1252-ui/**'
+      - 'patches/src/test/kotlin/app/ahmedyarub/patches/X1252*'
+      - 'scripts/*x1252*'
+      - '.github/workflows/x1252-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test offline input verifier (metadata fixtures only)
+        run: python3 scripts/test-x1252-input.py
+      - name: Build only the candidate and check what the Manager loader actually exposes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:buildAndroid :patches:x1252CandidateTest --no-daemon
+      # No APK collection, APK upload, publication, Android login or release here.
+      # Real-app patch application (both source orders) is a separate local :patches:x1252ApkTest.
