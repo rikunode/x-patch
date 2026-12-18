@@ -50,7 +50,12 @@ jobs:
       - name: Build and test
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid :patches:test --no-daemon
+        run: |
+          if [[ "$GITHUB_REF" == "refs/heads/gina/x1252-ui-ci-20261219" ]]; then
+            ./gradlew -Pmorphe.x1252.candidate=true :patches:buildAndroid :patches:test --no-daemon
+          else
+            ./gradlew :patches:buildAndroid :patches:test --no-daemon
+          fi
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7

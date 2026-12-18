@@ -34,6 +34,6 @@ jobs:
       - name: Build only the candidate and check what the Manager loader actually exposes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid :patches:x1252CandidateTest --no-daemon
+        run: ./gradlew -Pmorphe.x1252.candidate=true :patches:buildAndroid :patches:x1252CandidateTest --no-daemon
       # No APK collection, APK upload, publication, Android login or release here.
       # Real-app patch application (both source orders) is a separate local :patches:x1252ApkTest.

@@ -26,8 +26,9 @@ Do not ship the previous six patches, Ahmed's extension resources, or private AP
 2. Native long-press uses one snapshot of the selected media. Clipboard only accepts an active
    extension row; no hidden source, previous item, extra post-menu implementation, or network I/O.
 3. Run standalone Java synthetic contracts and both Python input-fixture suites. Run
-   `:patches:x1252CandidateTest` to inspect the actual bundle. Trusted input receipts and exact
-   binaries are required for the explicitly invoked real APK tests. The APKM and XAPK provenance
+   `./gradlew -Pmorphe.x1252.candidate=true :patches:buildAndroid :patches:x1252CandidateTest --no-daemon`
+   to inspect the actual bundle. Candidate APK test commands also require `-Pmorphe.x1252.candidate=true`.
+   Trusted input receipts and exact binaries are required for the explicitly invoked real APK tests. The APKM and XAPK provenance
    paths are separate. Both source orders must run from clean state; patching is not installation.
 4. Device acceptance is a separate permission and stage. Verify the actual list screen and selected
    link, a normal external link through the OS default browser after restart, and a consented
