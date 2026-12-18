@@ -30,8 +30,13 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Verify remote source metadata compatibility
-        run: python3 scripts/test-morphe-metadata.py
+      - name: Verify source metadata compatibility
+        run: |
+          if [[ "$GITHUB_REF" == "refs/heads/gina/x1252-ui-ci-20261219" ]]; then
+            python3 scripts/test-morphe-metadata.py --candidate
+          else
+            python3 scripts/test-morphe-metadata.py
+          fi
 
       - name: Verify Discover more entry filtering
         run: bash scripts/test-recommendation-filter.sh

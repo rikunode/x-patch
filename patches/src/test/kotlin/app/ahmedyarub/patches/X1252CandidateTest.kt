@@ -1,6 +1,7 @@
 package app.ahmedyarub.patches
 
 import app.ahmedyarub.patches.harness.Bundle
+import app.morphe.patcher.patch.SupportedAbi
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.util.jar.JarFile
@@ -28,7 +29,11 @@ class X1252CandidateTest {
         for (patch in Bundle.patches) {
             val target = requireNotNull(patch.compatibility).single()
             assertEquals(X1252Contract.PACKAGE, target.packageName)
-            assertEquals(listOf(X1252Contract.VERSION), target.targets.map { it.version })
+            val appTarget = target.targets.single()
+            assertEquals(X1252Contract.VERSION, appTarget.version)
+            assertEquals(SupportedAbi.entries.associateWith { 312520001 }, appTarget.versionCodes)
+            assertEquals(29, appTarget.minSdk)
+            assertTrue(appTarget.isExperimental, "an unverified target must remain experimental")
         }
     }
 

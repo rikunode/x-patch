@@ -1,0 +1,17 @@
+{
+  "schema": "x1252-experimental-candidate-v1",
+  "source_repository": "rikunode/x-patch",
+  "version": "0.0.0-x1252-local",
+  "experimental": true,
+  "published": false,
+  "device_verified": false,
+  "download_url": null,
+  "package": "com.twitter.android",
+  "app_version": "12.52.0-prod.01",
+  "app_version_code": 312520001,
+  "min_sdk": 29,
+  "patches": [
+    "Strict lists only",
+    "Copy media URL"
+  ]
+}

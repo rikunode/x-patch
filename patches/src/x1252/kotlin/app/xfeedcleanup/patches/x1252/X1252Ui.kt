@@ -11,7 +11,15 @@ internal val X1252_COMPATIBILITY = Compatibility(
     name = "X",
     packageName = "com.twitter.android",
     apkFileType = ApkFileType.APKM,
-    targets = listOf(AppTarget(version = "12.52.0-prod.01")),
+    targets = listOf(
+        AppTarget(
+            version = "12.52.0-prod.01",
+            versionCode = 312520001,
+            isExperimental = true,
+            minSdk = 29,
+            description = "Experimental X 12.52 candidate; not verified on-device.",
+        ),
+    ),
 )
 
 internal val x1252UiExtensionPatch = bytecodePatch {

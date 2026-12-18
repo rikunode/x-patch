@@ -27,6 +27,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Verify experimental and published source metadata
+        run: python3 scripts/test-morphe-metadata.py --candidate
       - name: Test offline input verifier (metadata fixtures only)
         run: python3 scripts/test-x1252-input.py
       - name: Build only the candidate and check what the Manager loader actually exposes
